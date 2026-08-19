@@ -163,10 +163,6 @@
 
 </table>
 
-@if ($products->hasPages())
-    <div class="mt-3">
-        {{ $products->links() }}
-    </div>
-@endif
+
 
 @endsection

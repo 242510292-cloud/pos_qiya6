@@ -6,7 +6,7 @@
         <a class="navbar-brand fw-bold d-flex align-items-center"
            href="{{ url('/dashboard') }}">
 
-            <img src="{{ asset('images/smk4.png') }}"
+            <img src="{{ asset('images/logo2.jpg') }}"
                  alt="Logo POS"
                  class="navbar-logo">
 
@@ -46,7 +46,6 @@
                     </a>
                 </li>
 
-
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/produk') }}">
                          <i class="bi bi-box-seam me-2"></i>
@@ -54,19 +53,17 @@
                     </a>
                 </li>
 
+                 <li class="nav-item">
+                    <a class="nav-link" href="{{ route('jenis-produk.index') }}">
+                         <i class="bi bi-tags me-2"></i>
+                        Jenis Produk
+                    </a>
+                </li>
 
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url('/penjualan') }}">
                         <i class="bi bi-cart-check me-2"></i>
                         Penjualan
-                    </a>
-                </li>
-
-
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('jenis-produk.index') }}">
-                         <i class="bi bi-tags me-2"></i>
-                        Jenis Produk
                     </a>
                 </li>
 

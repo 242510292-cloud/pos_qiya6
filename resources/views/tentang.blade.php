@@ -68,7 +68,7 @@
 
                         <tr>
                             <th>Program Studi</th>
-                            <td>: Rekayasa Perangkat Lunak dan Gim</td>
+                            <td>: Pengembangan Perangkat Lunak dan Gim</td>
                         </tr>
 
 
