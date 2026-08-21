@@ -1,11 +1,16 @@
 <?php echo csrf_field(); ?>
 
+
 <?php if(!empty($produk->foto)): ?>
-    <div class="mb-2">
-        <label>Foto Saat Ini</label><br>
+    <div class="mb-3">
+        <label class="form-label">Foto Saat Ini</label><br>
+
         <img src="<?php echo e(asset('storage/' . $produk->foto)); ?>"
              width="150"
-             class="img-thumbnail">
+             height="150"
+             class="img-thumbnail"
+             style="object-fit: cover"
+             alt="Foto <?php echo e($produk->nama); ?>">
     </div>
 <?php endif; ?>
 
@@ -13,7 +18,7 @@
 
     
     <div class="col-12 mb-3">
-        <label>Gambar</label>
+        <label class="form-label">Gambar</label>
 
         <input type="file"
                name="foto"
@@ -25,7 +30,8 @@ if (isset($message)) { $__messageOriginal = $message; }
 $message = $__bag->first($__errorArgs[0]); ?> is-invalid <?php unset($message);
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
-unset($__errorArgs, $__bag); ?>">
+unset($__errorArgs, $__bag); ?>"
+               accept="image/*">
 
         <?php $__errorArgs = ['foto'];
 $__bag = $errors->getBag($__errorArgs[1] ?? 'default');
@@ -42,21 +48,19 @@ endif;
 unset($__errorArgs, $__bag); ?>
     </div>
 
-
     
     <div class="col-12 mb-3">
-        <label>Preview Foto</label><br>
+        <label class="form-label">Preview Foto</label><br>
 
         <img id="preview"
              class="img-thumbnail mt-2"
-             style="display: none"
-             width="150">
+             style="display: none; width: 150px; height: 150px; object-fit: cover;"
+             alt="Preview foto">
     </div>
-
 
     
     <div class="col-12 mb-3">
-        <label>Nama Produk</label>
+        <label class="form-label">Nama Produk</label>
 
         <input type="text"
                name="name"
@@ -85,10 +89,8 @@ endif;
 unset($__errorArgs, $__bag); ?>
     </div>
 
-
     
     <div class="col-12 mb-3">
-
         <label class="form-label">
             Jenis Produk
         </label>
@@ -108,13 +110,11 @@ unset($__errorArgs, $__bag); ?>">
             </option>
 
             <?php $__currentLoopData = $jenisProduks; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $jenis): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-
                 <option value="<?php echo e($jenis->id); ?>"
                     <?php echo e(old('jenis_produk_id', $produk->jenis_produk_id ?? '') == $jenis->id ? 'selected' : ''); ?>>
                     <?php echo e($jenis->nama_jenis); ?>
 
                 </option>
-
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
         </select>
@@ -132,14 +132,11 @@ $message = $__bag->first($__errorArgs[0]); ?>
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>
-
     </div>
-
 
     
     <div class="col-12 mb-3">
-
-        <label>Harga Beli</label>
+        <label class="form-label">Harga Beli</label>
 
         <input type="number"
                name="purchase_price"
@@ -166,14 +163,11 @@ $message = $__bag->first($__errorArgs[0]); ?>
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>
-
     </div>
-
 
     
     <div class="col-12 mb-3">
-
-        <label>Harga Jual</label>
+        <label class="form-label">Harga Jual</label>
 
         <input type="number"
                name="selling_price"
@@ -200,14 +194,11 @@ $message = $__bag->first($__errorArgs[0]); ?>
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>
-
     </div>
-
 
     
     <div class="col-12 mb-3">
-
-        <label>Stok</label>
+        <label class="form-label">Stok</label>
 
         <input type="number"
                name="stock"
@@ -234,11 +225,9 @@ $message = $__bag->first($__errorArgs[0]); ?>
 if (isset($__messageOriginal)) { $message = $__messageOriginal; }
 endif;
 unset($__errorArgs, $__bag); ?>
-
     </div>
 
 </div>
-
 
 
 <button class="btn btn-success mt-2" type="submit">
@@ -251,6 +240,7 @@ unset($__errorArgs, $__bag); ?>
 </a>
 
 
+
 <script>
     function previewImage(input) {
 
@@ -258,15 +248,11 @@ unset($__errorArgs, $__bag); ?>
         const file = input.files[0];
 
         if (file) {
-
             preview.src = URL.createObjectURL(file);
             preview.style.display = 'block';
-
         } else {
-
             preview.src = '';
             preview.style.display = 'none';
-
         }
     }
 </script><?php /**PATH C:\laragon\www\pos_qiya6\resources\views/Produk/_form.blade.php ENDPATH**/ ?>

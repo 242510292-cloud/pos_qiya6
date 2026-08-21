@@ -58,22 +58,18 @@
                 </th>
 
                 <td>
-                    @if($product->foto)
-
-                        <img
-                            src="{{ asset('storage/' . $product->foto) }}"
-                            width="100"
-                            height="100"
-                            class="img-thumbnail"
-                            style="object-fit: cover">
-
-                    @else
-
-                        <span class="text-muted">
-                            Tidak ada foto
-                        </span>
-
-                    @endif
+                 @if($product->foto)
+    <img
+        src="{{ asset('storage/' . $product->foto) }}"
+        width="100"
+        height="100"
+        class="img-thumbnail"
+        style="object-fit: cover">
+@else
+    <span class="text-muted">
+        Tidak ada foto
+    </span>
+@endif
                 </td>
 
                 <td>

@@ -59,22 +59,18 @@
                 </th>
 
                 <td>
-                    <?php if($product->foto): ?>
-
-                        <img
-                            src="<?php echo e(asset('storage/' . $product->foto)); ?>"
-                            width="100"
-                            height="100"
-                            class="img-thumbnail"
-                            style="object-fit: cover">
-
-                    <?php else: ?>
-
-                        <span class="text-muted">
-                            Tidak ada foto
-                        </span>
-
-                    <?php endif; ?>
+                 <?php if($product->foto): ?>
+    <img
+        src="<?php echo e(asset('storage/' . $product->foto)); ?>"
+        width="100"
+        height="100"
+        class="img-thumbnail"
+        style="object-fit: cover">
+<?php else: ?>
+    <span class="text-muted">
+        Tidak ada foto
+    </span>
+<?php endif; ?>
                 </td>
 
                 <td>

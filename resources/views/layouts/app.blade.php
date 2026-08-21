@@ -228,12 +228,7 @@
 
 <div class="container fade-in">
 
-    {{-- Alert Success --}}
-    @if(session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
+
 
     {{-- Alert Error --}}
     @if(session('error'))

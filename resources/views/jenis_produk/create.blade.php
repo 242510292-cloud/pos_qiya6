@@ -30,7 +30,7 @@
 
                 @csrf
 
-                {{-- Nama Jenis Produk --}}
+               
                 <div class="mb-3">
                     <label for="nama_jenis" class="form-label fw-bold">
                         Nama Jenis Produk
@@ -54,7 +54,7 @@
                 </div>
 
                
-                {{-- Tombol --}}
+                
                 <a href="{{ route('jenis-produk.index') }}"
                    class="btn btn-secondary">
                     Kembali

@@ -1,11 +1,16 @@
 @csrf
 
+{{-- Foto Saat Ini --}}
 @if (!empty($produk->foto))
-    <div class="mb-2">
-        <label>Foto Saat Ini</label><br>
+    <div class="mb-3">
+        <label class="form-label">Foto Saat Ini</label><br>
+
         <img src="{{ asset('storage/' . $produk->foto) }}"
              width="150"
-             class="img-thumbnail">
+             height="150"
+             class="img-thumbnail"
+             style="object-fit: cover"
+             alt="Foto {{ $produk->nama }}">
     </div>
 @endif
 
@@ -13,12 +18,13 @@
 
     {{-- Gambar --}}
     <div class="col-12 mb-3">
-        <label>Gambar</label>
+        <label class="form-label">Gambar</label>
 
         <input type="file"
                name="foto"
                onchange="previewImage(this)"
-               class="form-control @error('foto') is-invalid @enderror">
+               class="form-control @error('foto') is-invalid @enderror"
+               accept="image/*">
 
         @error('foto')
             <div class="invalid-feedback d-block">
@@ -27,21 +33,19 @@
         @enderror
     </div>
 
-
-    {{-- Preview Foto --}}
+    {{-- Preview Foto Baru --}}
     <div class="col-12 mb-3">
-        <label>Preview Foto</label><br>
+        <label class="form-label">Preview Foto</label><br>
 
         <img id="preview"
              class="img-thumbnail mt-2"
-             style="display: none"
-             width="150">
+             style="display: none; width: 150px; height: 150px; object-fit: cover;"
+             alt="Preview foto">
     </div>
-
 
     {{-- Nama Produk --}}
     <div class="col-12 mb-3">
-        <label>Nama Produk</label>
+        <label class="form-label">Nama Produk</label>
 
         <input type="text"
                name="name"
@@ -55,10 +59,8 @@
         @enderror
     </div>
 
-
     {{-- Jenis Produk --}}
     <div class="col-12 mb-3">
-
         <label class="form-label">
             Jenis Produk
         </label>
@@ -71,12 +73,10 @@
             </option>
 
             @foreach ($jenisProduks as $jenis)
-
                 <option value="{{ $jenis->id }}"
                     {{ old('jenis_produk_id', $produk->jenis_produk_id ?? '') == $jenis->id ? 'selected' : '' }}>
                     {{ $jenis->nama_jenis }}
                 </option>
-
             @endforeach
 
         </select>
@@ -86,14 +86,11 @@
                 {{ $message }}
             </div>
         @enderror
-
     </div>
-
 
     {{-- Harga Beli --}}
     <div class="col-12 mb-3">
-
-        <label>Harga Beli</label>
+        <label class="form-label">Harga Beli</label>
 
         <input type="number"
                name="purchase_price"
@@ -105,14 +102,11 @@
                 {{ $message }}
             </div>
         @enderror
-
     </div>
-
 
     {{-- Harga Jual --}}
     <div class="col-12 mb-3">
-
-        <label>Harga Jual</label>
+        <label class="form-label">Harga Jual</label>
 
         <input type="number"
                name="selling_price"
@@ -124,14 +118,11 @@
                 {{ $message }}
             </div>
         @enderror
-
     </div>
-
 
     {{-- Stok --}}
     <div class="col-12 mb-3">
-
-        <label>Stok</label>
+        <label class="form-label">Stok</label>
 
         <input type="number"
                name="stock"
@@ -143,11 +134,9 @@
                 {{ $message }}
             </div>
         @enderror
-
     </div>
 
 </div>
-
 
 {{-- Tombol --}}
 <button class="btn btn-success mt-2" type="submit">
@@ -160,6 +149,7 @@
 </a>
 
 
+{{-- Preview JavaScript --}}
 <script>
     function previewImage(input) {
 
@@ -167,15 +157,11 @@
         const file = input.files[0];
 
         if (file) {
-
             preview.src = URL.createObjectURL(file);
             preview.style.display = 'block';
-
         } else {
-
             preview.src = '';
             preview.style.display = 'none';
-
         }
     }
 </script>

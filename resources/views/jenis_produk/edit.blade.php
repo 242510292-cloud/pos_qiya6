@@ -53,7 +53,7 @@
                     @enderror
                 </div>
 
-                <div class="mb-4">
+                {{-- <div class="mb-4">
                     <label for="keterangan" class="form-label fw-bold">
                         Keterangan
                     </label>
@@ -64,7 +64,7 @@
                         class="form-control"
                         rows="4"
                     >{{ old('keterangan', $jenisProduk->keterangan) }}</textarea>
-                </div>
+                </div> --}}
 
                 <a href="{{ route('jenis-produk.index') }}"
                    class="btn btn-secondary">

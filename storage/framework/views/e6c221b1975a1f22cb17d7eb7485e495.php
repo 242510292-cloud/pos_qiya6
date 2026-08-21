@@ -200,17 +200,6 @@
 
  
 
-    <div class="mt-4">
-
-        <a href="<?php echo e(url('/dashboard')); ?>"
-           class="btn btn-primary fw-bold">
-
-            ← Kembali
-
-        </a>
-
-    </div>
-
 
 </div>
 

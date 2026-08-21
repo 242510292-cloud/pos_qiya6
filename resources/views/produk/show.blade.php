@@ -37,13 +37,7 @@
             </tr>
 
 
-            {{-- User --}}
-            <tr>
-                <th>User</th>
-                <td>
-                    {{ $produk->user?->name ?? '-' }}
-                </td>
-            </tr>
+
 
 
             {{-- Nama --}}
