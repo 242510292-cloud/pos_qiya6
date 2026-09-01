@@ -12,7 +12,9 @@ class JenisProdukController extends Controller
      */
     public function index()
     {
-        $jenisProduks = JenisProduk::latest()->get();
+        $jenisProduks = JenisProduk::with('user')
+            ->latest()
+            ->get();
 
         return view('jenis_produk.index', compact('jenisProduks'));
     }
@@ -32,12 +34,11 @@ class JenisProdukController extends Controller
     {
         $request->validate([
             'nama_jenis' => 'required|string|max:255',
-           
         ]);
 
         JenisProduk::create([
             'nama_jenis' => $request->nama_jenis,
-           
+            'user_id' => auth()->id(),
         ]);
 
         return redirect()
@@ -55,17 +56,18 @@ class JenisProdukController extends Controller
 
     /**
      * Memperbarui jenis produk.
+     *
+     * user_id TIDAK diubah ketika edit.
+     * Jadi tetap tercatat siapa yang pertama menginput.
      */
     public function update(Request $request, JenisProduk $jenisProduk)
     {
         $request->validate([
             'nama_jenis' => 'required|string|max:255',
-           
         ]);
 
         $jenisProduk->update([
             'nama_jenis' => $request->nama_jenis,
-          
         ]);
 
         return redirect()

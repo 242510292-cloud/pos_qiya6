@@ -3,20 +3,22 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\User;
 
 class JenisProduk extends Model
 {
-    use HasFactory;
-
     protected $table = 'jenis_produks';
 
     protected $fillable = [
         'nama_jenis',
+        'user_id',
     ];
 
-    public function produks()
+    /**
+     * Relasi ke user yang menginput jenis produk.
+     */
+    public function user()
     {
-        return $this->hasMany(Produk::class, 'jenis_produk_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

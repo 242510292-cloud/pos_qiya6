@@ -46,17 +46,17 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="<?php echo e(url('/produk')); ?>">
-                         <i class="bi bi-box-seam me-2"></i>
-                        Produk
-                    </a>
-                </li>
-
                  <li class="nav-item">
                     <a class="nav-link" href="<?php echo e(route('jenis-produk.index')); ?>">
                          <i class="bi bi-tags me-2"></i>
                         Jenis Produk
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="<?php echo e(url('/produk')); ?>">
+                         <i class="bi bi-box-seam me-2"></i>
+                        Produk
                     </a>
                 </li>
 

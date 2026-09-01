@@ -31,11 +31,42 @@ Route::middleware('auth')->group(function () {
        
     });
      Route::middleware('role:admin,kasir')->group(function () {
-       Route::resource('/produk', ProdukController::class);
-       Route::resource('/penjualan', PenjualanController::class);
-       Route::resource('/itempenjualan', ItemPenjualanController::class);
-       Route::resource('/penjualan', PenjualanController::class);
-       Route::get('/tentang', [TentangController::class, 'index'])->name('tentang');
-       Route::resource('/jenis-produk', JenisProdukController::class);
-     });
+
+    Route::resource('/produk', ProdukController::class);
+
+    Route::resource('/penjualan', PenjualanController::class);
+
+    Route::resource('/itempenjualan', ItemPenjualanController::class);
+
+    Route::get('/tentang', [TentangController::class, 'index'])
+        ->name('tentang');
+
+    // =====================================================
+    // JENIS PRODUK - ADMIN & KASIR HANYA BISA MELIHAT
+    // =====================================================
+    Route::get('/jenis-produk', [JenisProdukController::class, 'index'])
+        ->name('jenis-produk.index');
+});
+
+
+// =========================================================
+// JENIS PRODUK - KHUSUS ADMIN
+// =========================================================
+Route::middleware('role:admin')->group(function () {
+
+    Route::get('/jenis-produk/create', [JenisProdukController::class, 'create'])
+        ->name('jenis-produk.create');
+
+    Route::post('/jenis-produk', [JenisProdukController::class, 'store'])
+        ->name('jenis-produk.store');
+
+    Route::get('/jenis-produk/{jenisProduk}/edit', [JenisProdukController::class, 'edit'])
+        ->name('jenis-produk.edit');
+
+    Route::put('/jenis-produk/{jenisProduk}', [JenisProdukController::class, 'update'])
+        ->name('jenis-produk.update');
+
+    Route::delete('/jenis-produk/{jenisProduk}', [JenisProdukController::class, 'destroy'])
+        ->name('jenis-produk.destroy');
+});
 });

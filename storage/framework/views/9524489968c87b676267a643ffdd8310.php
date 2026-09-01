@@ -80,19 +80,19 @@
 
                         <tr>
                             <th>Email</th>
-                            <td>: email@gmail.com</td>
+                            <td>: ndezqiya@gmail.com</td>
                         </tr>
 
 
                         <tr>
                             <th>No. HP</th>
-                            <td>: 08xxxxxxxxxx</td>
+                            <td>: 0856-2444-8838</td>
                         </tr>
 
 
                         <tr>
                             <th>Alamat</th>
-                            <td>: Alamat Anda</td>
+                            <td>: jln.bebedahan1,kp.sukasirna.</td>
                         </tr>
 
 
